@@ -1,4 +1,4 @@
-use std::{env, fs, path::PathBuf};
+use std::{fs, path::PathBuf};
 use zed_extension_api::{self as zed, Result};
 
 const SERVER_REPO: &str = "https://github.com/ssigwart/vscode-smarty/archive/refs/heads/main.zip";
@@ -13,6 +13,11 @@ impl SmartyExtension {
     server_id: &zed_extension_api::LanguageServerId,
     _worktree: &zed::Worktree,
   ) -> Result<String> {
+    if let Some(path) = _worktree.which("smarty-language-server") {
+      return Ok(path);
+    }
+
+    // TODO: Fix, there should be an option for this lsp to work with node directly instead of compiling to JS
     if let Some(path) = &self.server_path {
       return Ok(path.to_owned());
     }
@@ -67,15 +72,17 @@ impl zed::Extension for SmartyExtension {
     );
 
     Ok(zed::Command {
-      command: zed::node_binary_path()?,
-      args: vec![
-        env::current_dir()
-          .unwrap()
-          .join(path.as_str())
-          .to_string_lossy()
-          .to_string(),
-        "--stdio".to_string(),
-      ],
+      command: path,
+      args: vec!["--stdio".to_string()],
+      // command: zed::node_binary_path()?,
+      // args: vec![
+      //   env::current_dir()
+      //     .unwrap()
+      //     .join(path.as_str())
+      //     .to_string_lossy()
+      //     .to_string(),
+      //   "--stdio".to_string(),
+      // ],
       env: Default::default(),
     })
   }

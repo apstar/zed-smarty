@@ -1,11 +1,10 @@
 name = "Smarty"
 grammar = "smarty"
 path_suffixes = ["tpl", "html.tpl"]
-autoclose_before = ">)"
+autoclose_before = "}])>"
 block_comment = ["{*", "*}"]
 brackets = [
   { start = "{", end = "}", close = true, newline = true },
-  { start = "{*", end = "*}", close = true, newline = true },
   { start = "[", end = "]", close = true, newline = true },
   { start = "(", end = ")", close = true, newline = true },
   { start = "\"", end = "\"", close = true, newline = false, not_in = [
@@ -13,10 +12,6 @@ brackets = [
     "string",
   ] },
   { start = "<", end = ">", close = true, newline = true, not_in = [
-    "comment",
-    "string",
-  ] },
-  { start = "!--", end = " --", close = true, newline = false, not_in = [
     "comment",
     "string",
   ] },

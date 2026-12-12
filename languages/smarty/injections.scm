@@ -1,7 +1,7 @@
 ((text) @injection.content
   (#set! injection.combined)
-  (#set! injection.language "html"))
+  (#set! injection.language "Smarty HTML"))
 
 ((php) @injection.content
   (#set! injection.combined)
-  (#set! injection.language "php"))
+  (#set! injection.language "Smarty PHP"))

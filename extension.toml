@@ -4,11 +4,11 @@ version = "0.0.1"
 schema_version = 1
 authors = ["Madjesc <mauricio.291202@gmail.com>"]
 description = "Syntax highlighting and Intellisense for Smarty in Zed"
-repository = "https://github.com/Majdesc/zed-smarty"
+repository = "https://github.com/apstar/zed-smarty"
 
 [grammars.smarty]
-repository = "https://github.com/Kibadda/tree-sitter-smarty"
-commit = "10d7ec727362b2978d686b544cee96568e297aae"
+repository = "https://github.com/apstar/tree-sitter-smarty"
+commit = "86804f8a66f7769a1645e941ae02a5fd6f81ca55"
 
 [language_servers.vscode-smarty]
 name = "Smarty Language Server"
